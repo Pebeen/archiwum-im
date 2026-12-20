@@ -1,0 +1,81 @@
+---
+import '../styles/global.css';
+import { withBase } from '../lib/gallery';
+interface Props {
+  title: string;
+  description?: string;
+}
+const { title, description = 'Archiwum fotograficzne Instytutu Matematycznego Uniwersytetu Wrocławskiego.' } = Astro.props;
+const pageTitle = title === 'Archiwum' ? 'Archiwum fotografii — Instytut Matematyczny UWr' : `${title} | Archiwum IM UWr`;
+---
+<!doctype html>
+<html lang="pl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#1b2d52" />
+    <meta name="description" content={description} />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+    <title>{pageTitle}</title>
+    <script is:inline>
+      try {
+        if (localStorage.getItem('im-archiwum-theme') === 'dark') {
+          document.documentElement.dataset.theme = 'dark';
+        }
+      } catch (_) {}
+    </script>
+  </head>
+  <body>
+    <a href="#main" class="skip-link">Przejdź do treści</a>
+    <div class="institution-bar">
+      <div class="container institution-inner">
+        <span>Uniwersytet Wrocławski <span class="institution-extra">· Wydział Matematyki i Informatyki</span></span>
+        <a href="https://im-uwr.github.io/Web-Podglad/" target="_blank" rel="noopener noreferrer" aria-label="Podgląd strony Instytutu Matematycznego — nowa karta">Strona Instytutu ↗</a>
+      </div>
+    </div>
+    <header class="site-header">
+      <div class="container header-inner">
+        <a href={withBase('/')} class="brand" aria-label="Archiwum IM UWr — strona główna">
+          <span class="brand-monogram" aria-hidden="true">IM</span>
+          <span class="brand-copy"><strong>Archiwum fotografii</strong><small>Instytut Matematyczny UWr</small></span>
+        </a>
+        <nav class="site-nav" aria-label="Menu główne">
+          <a href={withBase('/#rozdzialy')}>Rozdziały</a>
+          <a href={withBase('/#o-archiwum')}>O archiwum</a>
+          <a href={withBase('/publikacje/')}>Publikacje</a>
+          <a class="external-link" href="https://im-uwr.github.io/Web-Podglad/" target="_blank" rel="noopener noreferrer">Serwis IM ↗</a>
+        </nav>
+        <button type="button" class="theme-toggle" aria-label="Przełącz motyw na ciemny" aria-pressed="false" title="Zmień motyw" data-theme-toggle>
+          <svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 15.5A8.5 8.5 0 0 1 8.5 3.5 8.5 8.5 0 1 0 20.5 15.5Z" /></svg>
+          <svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"/></svg>
+        </button>
+      </div>
+    </header>
+    <main id="main"><slot /></main>
+    <footer class="site-footer">
+      <div class="container footer-inner">
+        <span>Instytut Matematyczny · Uniwersytet Wrocławski</span>
+        <span>Archiwum fotograficzne · <a href={withBase('/')}>Strona główna</a></span>
+      </div>
+    </footer>
+    <script>
+      const toggle = document.querySelector<HTMLButtonElement>('[data-theme-toggle]');
+      const refreshLabel = () => {
+        if (!toggle) return;
+        const dark = document.documentElement.dataset.theme === 'dark';
+        toggle.setAttribute('aria-pressed', String(dark));
+        toggle.setAttribute('aria-label', dark ? 'Przełącz motyw na jasny' : 'Przełącz motyw na ciemny');
+      };
+      refreshLabel();
+      toggle?.addEventListener('click', () => {
+        const dark = document.documentElement.dataset.theme !== 'dark';
+        if (dark) document.documentElement.dataset.theme = 'dark';
+        else delete document.documentElement.dataset.theme;
+        try { localStorage.setItem('im-archiwum-theme', dark ? 'dark' : 'light'); } catch (_) {}
+        refreshLabel();
+      });
+    </script>
+  </body>
+</html>

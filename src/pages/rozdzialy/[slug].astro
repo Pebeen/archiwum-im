@@ -1,0 +1,38 @@
+---
+import { getCollection, render, type CollectionEntry } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PhotoCard from '../../components/PhotoCard.astro';
+import { sortPhotos, withBase } from '../../lib/gallery';
+
+export async function getStaticPaths() {
+  const [chapters, allPhotos] = await Promise.all([getCollection('chapters'), getCollection('photos')]);
+  return chapters.map(chapter => ({
+    params: { slug: chapter.id },
+    props: { chapter, photos: sortPhotos(allPhotos.filter(photo => photo.data.chapter === chapter.id)) },
+  }));
+}
+interface Props {
+  chapter: CollectionEntry<'chapters'>;
+  photos: CollectionEntry<'photos'>[];
+}
+const { chapter, photos } = Astro.props;
+const { Content } = await render(chapter);
+---
+<BaseLayout title={chapter.data.title} description={chapter.data.description}>
+  <section class="container inner-heading">
+    <nav class="breadcrumbs" aria-label="Ścieżka nawigacji"><a href={withBase('/')}>Archiwum</a><span aria-hidden="true">/</span><span>{chapter.data.title}</span></nav>
+    <div class="heading-grid">
+      <div><span class="eyebrow muted">Rozdział archiwum</span><h1>{chapter.data.title}</h1></div>
+      <p>{chapter.data.description}</p>
+    </div>
+  </section>
+  <div class="container">
+    <div class="chapter-intro prose"><Content /></div>
+    <div class="gallery-bar"><strong>Fotografie</strong><span>{photos.length} w rozdziale · wybierz miniaturę</span></div>
+    <div class="photo-grid">
+      {photos.map((photo, index) => <PhotoCard photo={photo} number={index + 1} />)}
+    </div>
+    {photos.length === 0 && <p>W tym rozdziale nie ma jeszcze fotografii.</p>}
+    <a class="back-link bottom-back" href={withBase('/#rozdzialy')}><span aria-hidden="true">←</span> Wszystkie rozdziały</a>
+  </div>
+</BaseLayout>

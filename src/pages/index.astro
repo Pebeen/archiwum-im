@@ -1,0 +1,67 @@
+---
+import { getCollection } from 'astro:content';
+import { Image } from 'astro:assets';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { chapterHref, sortChapters, sortPhotos } from '../lib/gallery';
+
+const allChapters = sortChapters(await getCollection('chapters'));
+const photos = await getCollection('photos');
+const photosById = new Map(photos.map(photo => [photo.id, photo]));
+// Rozdzial bez zdjec nie ma jeszcze okladki i nie jest wyswietlany na stronie glownej.
+const chapterCovers = new Map();
+for (const chapter of allChapters) {
+  const inChapter = sortPhotos(photos.filter(photo => photo.data.chapter === chapter.id));
+  if (inChapter.length === 0) continue;
+  const cover = (chapter.data.cover && photosById.get(chapter.data.cover)) || inChapter[0];
+  chapterCovers.set(chapter.id, cover);
+}
+const chapters = allChapters.filter(chapter => chapterCovers.has(chapter.id));
+const heroPhoto = chapters.length ? chapterCovers.get(chapters[0].id) : photos[0];
+---
+<BaseLayout title="Archiwum">
+  <section class="hero-band">
+  <div class="hero container">
+    <div class="hero-copy">
+      <div class="eyebrow"><span class="eyebrow-dot"></span> Historia zapisana w obrazach</div>
+	  <h1>Archiwum </h1>
+      <p>Archiwum fotograficzne Instytutu Matematycznego Uniwersytetu Wrocławskiego. </p>
+      <a class="primary-link" href="#rozdzialy">Rozdziały <span aria-hidden="true">↘</span></a>
+    </div>
+    <div class="hero-image-wrap">
+      {heroPhoto && <Image src={heroPhoto.data.image} width={Math.min(1200, heroPhoto.data.image.width)} format="webp" quality={82} alt={heroPhoto.data.alt || heroPhoto.data.title} class="hero-image" />}
+      <div class="hero-stamp"><span>ARCHIWUM</span><strong>IM / UWr</strong><small>GALERIA FOTOGRAFII</small></div>
+    </div>
+  </div>
+  </section>
+  <!--  <div class="container"><p class="demo-note"><strong>Wersja demonstracyjna:</strong> użyte obrazy są przykładowymi grafikami zastępczymi, nie materiałami archiwalnymi Instytutu.</p></div> -->
+  <section id="rozdzialy" class="chapters-section container">
+    <div class="section-heading">
+      <div>
+        <span class="eyebrow muted">Zbiory fotograficzne</span>
+        <h2>Rozdziały archiwum</h2>
+      </div>
+      <span class="section-aside">{chapters.length} rozdziały · {photos.length} fotografii</span>
+    </div>
+    <div class="chapter-grid">
+      {chapters.map((chapter, index) => (
+        <a class="chapter-card" href={chapterHref(chapter.id)}>
+          <div class="chapter-image">
+            <Image src={chapterCovers.get(chapter.id)!.data.image} width={Math.min(840, chapterCovers.get(chapter.id)!.data.image.width)} format="webp" quality={78} alt={`Okładka rozdziału: ${chapter.data.title}`} loading="lazy" decoding="async" />
+            <span class="chapter-count">{String(photos.filter(p => p.data.chapter === chapter.id).length).padStart(2, '0')} fotografie</span>
+          </div>
+          <div class="chapter-info">
+            <div class="chapter-index">ROZDZIAŁ {String(index + 1).padStart(2, '0')} {chapter.data.period && <span>· {chapter.data.period}</span>}</div>
+            <div class="chapter-title-line"><h3>{chapter.data.title}</h3><span aria-hidden="true">↗</span></div>
+            <p>{chapter.data.description}</p>
+          </div>
+        </a>
+      ))}
+    </div>
+  </section>
+  <section id="o-archiwum" class="about-section">
+    <div class="container about-inner">
+      <div><span class="eyebrow muted">Archiwum</span><h2>Materiały poszukiwane.</h2></div>
+	  <div class="about-text"><p>Prosimy o kontakt osoby, które dysponują materiałami archiwalnymi związanymi z wrocławską matematyką.</p></div>
+    </div>
+  </section>
+</BaseLayout>

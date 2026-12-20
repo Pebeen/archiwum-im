@@ -1,0 +1,104 @@
+---
+import { getCollection, render, type CollectionEntry } from 'astro:content';
+import { Image } from 'astro:assets';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { chapterHref, photoHref, sortPhotos, withBase } from '../../lib/gallery';
+
+export async function getStaticPaths() {
+  const [chapters, allPhotos] = await Promise.all([getCollection('chapters'), getCollection('photos')]);
+  const chapterById = new Map(chapters.map(c => [c.id, c]));
+  for (const photo of allPhotos) {
+    if (!chapterById.has(photo.data.chapter)) throw new Error(`Zdjęcie ${photo.id}: nie istnieje rozdział ${photo.data.chapter}`);
+  }
+  return allPhotos.map(photo => {
+    const chapter = chapterById.get(photo.data.chapter)!;
+    const siblings = sortPhotos(allPhotos.filter(item => item.data.chapter === photo.data.chapter));
+    const index = siblings.findIndex(item => item.id === photo.id);
+    const previous = siblings.length > 1 ? siblings[(index - 1 + siblings.length) % siblings.length] : undefined;
+    const next = siblings.length > 1 ? siblings[(index + 1) % siblings.length] : undefined;
+    return { params: { id: photo.id }, props: { photo, chapter, previous, next, index, total: siblings.length } };
+  });
+}
+interface Props {
+  photo: CollectionEntry<'photos'>;
+  chapter: CollectionEntry<'chapters'>;
+  previous?: CollectionEntry<'photos'>;
+  next?: CollectionEntry<'photos'>;
+  index: number;
+  total: number;
+}
+const { photo, chapter, previous, next, index, total } = Astro.props;
+const { Content } = await render(photo);
+// Astro emituje oryginalny plik JPEG; link prowadzi do niego bez ponownej kompresji.
+const imageUrl = photo.data.image.src;
+const previousUrl = previous && photoHref(previous.id);
+const nextUrl = next && photoHref(next.id);
+---
+<BaseLayout title={photo.data.title}>
+  <article class="container detail-page" data-gallery-navigation data-prev={previousUrl || ''} data-next={nextUrl || ''}>
+    <nav class="breadcrumbs" aria-label="Ścieżka nawigacji">
+      <a href={withBase('/')}>Archiwum</a><span aria-hidden="true">/</span>
+      <a href={chapterHref(chapter.id)}>{chapter.data.title}</a><span aria-hidden="true">/</span>
+      <span>{photo.data.title}</span>
+    </nav>
+    <div class="detail-topline"><span class="eyebrow muted">{chapter.data.title}</span><span class="photo-progress">FOTOGRAFIA {String(index + 1).padStart(2, '0')} / {String(total).padStart(2, '0')}</span></div>
+    <div class="detail-visual">
+      <a href={imageUrl} target="_blank" rel="noopener noreferrer" class="detail-image-link" title="Otwórz pełny obraz w nowej karcie" aria-label={`Otwórz pełny obraz: ${photo.data.title}`}>
+        <Image src={photo.data.image} width={Math.min(1400, photo.data.image.width)} format="webp" quality={84} alt={photo.data.alt || photo.data.title} class="detail-image" />
+        <span class="expand-hint" aria-hidden="true">↗ Otwórz obraz</span>
+      </a>
+    </div>
+    <nav class="gallery-navigation" aria-label="Przechodzenie między fotografiami">
+      {previousUrl ? <a class="gallery-arrow" href={previousUrl} aria-label="Poprzednia fotografia"><span aria-hidden="true">←</span><span>Poprzednia</span></a> : <span></span>}
+      <span class="navigation-hint">Użyj klawiszy <kbd>←</kbd> <kbd>→</kbd> lub kliknij zdjęcie, aby je otworzyć</span>
+      {nextUrl ? <a class="gallery-arrow right" href={nextUrl} aria-label="Następna fotografia"><span>Następna</span><span aria-hidden="true">→</span></a> : <span></span>}
+    </nav>
+    <div class="detail-content">
+      <div class="description-column">
+        <span class="eyebrow muted">Opis fotografii</span>
+        <h1>{photo.data.title}</h1>
+        <div class="prose detail-prose"><Content /></div>
+        <a href={chapterHref(chapter.id)} class="back-link"><span aria-hidden="true">←</span> Wróć do miniatur rozdziału</a>
+      </div>
+      <aside class="metadata" aria-label="Informacje archiwalne">
+        <h2>Informacje o fotografii</h2>
+        <dl>
+          <div><dt>Sygnatura</dt><dd>{photo.id.toUpperCase()}</dd></div>
+          {photo.data.date_text && <div><dt>Data</dt><dd>{photo.data.date_text}</dd></div>}
+          {photo.data.place && <div><dt>Miejsce</dt><dd>{photo.data.place}</dd></div>}
+          {photo.data.people?.length && <div><dt>Osoby</dt><dd>{photo.data.people.join(', ')}</dd></div>}
+          {photo.data.author && <div><dt>Autor</dt><dd>{photo.data.author}</dd></div>}
+          {photo.data.source && <div><dt>Źródło</dt><dd>{photo.data.source}</dd></div>}
+          {photo.data.rights && <div><dt>Prawa</dt><dd>{photo.data.rights}</dd></div>}
+        </dl>
+      </aside>
+    </div>
+  </article>
+  <script>
+    const gallery = document.querySelector<HTMLElement>('[data-gallery-navigation]');
+    document.addEventListener('keydown', (event) => {
+      if (!gallery || event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
+      if (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight') return;
+      const focused = document.activeElement;
+      if (focused instanceof HTMLElement && (focused.isContentEditable || ['INPUT', 'TEXTAREA', 'SELECT'].includes(focused.tagName))) return;
+      const target = event.key === 'ArrowLeft' ? gallery.dataset.prev : gallery.dataset.next;
+      if (target) { event.preventDefault(); window.location.assign(target); }
+    });
+    // Touch swipes only inside the image area; normal page scrolling stays intact.
+    const imageArea = document.querySelector<HTMLElement>('.detail-visual');
+    let startX = 0;
+    let startY = 0;
+    imageArea?.addEventListener('touchstart', (event) => {
+      startX = event.changedTouches[0].screenX;
+      startY = event.changedTouches[0].screenY;
+    }, { passive: true });
+    imageArea?.addEventListener('touchend', (event) => {
+      if (!gallery) return;
+      const dx = event.changedTouches[0].screenX - startX;
+      const dy = event.changedTouches[0].screenY - startY;
+      if (Math.abs(dx) < 65 || Math.abs(dx) < Math.abs(dy) * 1.5) return;
+      const target = dx > 0 ? gallery.dataset.prev : gallery.dataset.next;
+      if (target) window.location.assign(target);
+    }, { passive: true });
+  </script>
+</BaseLayout>

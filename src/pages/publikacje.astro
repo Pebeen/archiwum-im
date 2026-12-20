@@ -1,0 +1,69 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { withBase } from '../lib/gallery';
+
+const publications = (await getCollection('publications'))
+  .sort((a, b) => a.data.order - b.data.order || a.data.title.localeCompare(b.data.title, 'pl'));
+
+function citationParts(data: (typeof publications)[number]['data']) {
+  return [
+    data.journal,
+    data.year == null ? null : String(data.year),
+    data.volume ? `tom ${data.volume}` : null,
+    data.issue ? `nr ${data.issue}` : null,
+    data.pages ? `s. ${data.pages}` : null,
+  ].filter(Boolean).join(' · ');
+}
+
+function pdfHref(filename: string) {
+  return withBase(`/pdfs/${encodeURIComponent(filename)}`);
+}
+---
+<BaseLayout title="Publikacje" description="Publikacje i dokumenty PDF w archiwum Instytutu Matematycznego Uniwersytetu Wrocławskiego.">
+  <section class="publications-hero">
+    <div class="container publications-heading">
+      <nav class="breadcrumbs" aria-label="Ścieżka nawigacyjna">
+        <a href={withBase('/')}>Archiwum</a>
+        <span aria-hidden="true">/</span>
+        <span aria-current="page">Publikacje</span>
+      </nav>
+      <span class="eyebrow">Archiwum Instytutu Matematycznego</span>
+      <h1>Publikacje <span>i dokumenty</span></h1>
+      <p>Artykuły i inne materiały udostępnione w formacie PDF. Kliknij tytuł, aby otworzyć dokument.</p>
+      <div class="publications-tally">{publications.length} {publications.length === 1 ? 'pozycja' : 'pozycji'} w archiwum</div>
+    </div>
+  </section>
+
+  <section class="container publications-content" aria-label="Lista publikacji">
+    {publications.length === 0 ? (
+      <div class="publications-empty">
+        <span class="publications-empty-icon" aria-hidden="true">PDF</span>
+        <h2>Brak publikacji</h2>
+        <p>Dodaj pierwszy plik PDF do katalogu <code>public/pdfs/</code>. Po uruchomieniu Astro automatycznie powstanie odpowiadający mu opis Markdown w <code>src/content/publications/</code>, a publikacja pojawi się na tej liście.</p>
+      </div>
+    ) : (
+      <ol class="publications-list">
+        {publications.map((publication, index) => {
+          const { title, file, authors, note } = publication.data;
+          const journalLine = citationParts(publication.data);
+          const href = pdfHref(file);
+          return (
+            <li class="publication-entry">
+              <span class="publication-number" aria-hidden="true">{String(index + 1).padStart(2, '0')}</span>
+              <div class="publication-main">
+                <h2><a href={href} target="_blank" rel="noopener noreferrer" title="Otwórz PDF w nowej karcie">{title}<span class="publication-link-icon" aria-hidden="true">↗</span></a></h2>
+                {authors && <p class="publication-authors">{authors}</p>}
+                {journalLine && <p class="publication-journal">{journalLine}</p>}
+                {note && <p class="publication-note">{note}</p>}
+              </div>
+              <a class="publication-pdf-button" href={href} target="_blank" rel="noopener noreferrer" aria-label={`Otwórz dokument PDF: ${title}`}>
+                <span>PDF</span><span aria-hidden="true">↗</span>
+              </a>
+            </li>
+          );
+        })}
+      </ol>
+    )}
+  </section>
+</BaseLayout>
