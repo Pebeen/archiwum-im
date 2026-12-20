@@ -1,6 +1,6 @@
 ---
 title: "Kazimierz Urbanik i Ilona Kopocińska"
-chapter: "1990-1995"
+chapter: "1990-1999"
 order: 9999
 image: "../../assets/photos/UrbanikKopocinska1995.jpg"
 alt: ""
