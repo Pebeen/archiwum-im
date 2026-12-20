@@ -10,7 +10,7 @@ const isProjectPage = Boolean(owner && repo && repo !== `${owner}.github.io`);
 export default defineConfig({
   output: 'static',
   integrations: [autoDescriptionsIntegration(), autoPublicationsIntegration()],
-  site: 'http://Pebeen.github.io',
-  base: '/archwium-im-uwr',
+  site: 'https://Pebeen.github.io',
+  base: '/archwium-im',
   trailingSlash: 'always',
 });
