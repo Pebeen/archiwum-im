@@ -19,11 +19,11 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Pobierz repozytorium
-        uses: actions/checkout@v4
-      - name: Node.js 20
-        uses: actions/setup-node@v4
+        uses: actions/checkout@v6
+      - name: Node.js 24
+        uses: actions/setup-node@v6
         with:
-          node-version: '20'
+          node-version: '24'
       - name: Zainstaluj pakiety
         run: npm install --no-audit --no-fund
       - name: Zbuduj galerie
