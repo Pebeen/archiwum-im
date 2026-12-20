@@ -11,6 +11,6 @@ export default defineConfig({
   output: 'static',
   integrations: [autoDescriptionsIntegration(), autoPublicationsIntegration()],
   site: 'https://Pebeen.github.io',
-  base: '/archwium-im',
+  base: '/archiwum-im',
   trailingSlash: 'always',
 });
