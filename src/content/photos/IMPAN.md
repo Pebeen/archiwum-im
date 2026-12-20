@@ -1,16 +1,15 @@
 ---
-title: "Fotografia IMPAN — do opisania"
-chapter: "do-opisania"
+title: "Pracownicy wrocławskiego IMPANU, lata 50."
+chapter: "zdjecia-inne"
 order: 9999
 image: "../../assets/photos/IMPAN.jpg"
-alt: "Opis alternatywny do uzupełnienia"
-date_text: "Data nieustalona"
-source: "Do uzupełnienia"
-rights: "Status praw do sprawdzenia przed publikacją"
+alt: ""
+date_text: "1952-1955"
+source: ""
+rights: ""
 ---
 
-**Opis roboczy — wygenerowany automatycznie.** To nie jest zweryfikowany podpis archiwalny.
-
-Warto uzupełnić opis o kontekst historyczny i nazwiska występujących na fotografii osób. Datę i autorstwo należy wpisać dopiero po ich sprawdzeniu.
+Pracownicy Instytutu Matematycznego PAN, przed budynkiem IMPAN we Wrocławiu, przy ul. Kopernika.
+Na zdjęciu m. in. Henryk Fast, Stefan Drobot, Czesław Ryll-Nardzewski, Maria Nosarzewska, Ryszard Krasnodębski, Jan Mikusiński, Mieczysław Warmus, Kazimierz Urbanik, Hugo Steinhaus, Stefan Zubrzycki, Edward Marczewski, Józef Łukaszewicz.
 
 <!-- Plik zdjęcia: IMPAN.jpg. Uzupełnij informacje powyżej i w razie potrzeby zmień chapter. -->
