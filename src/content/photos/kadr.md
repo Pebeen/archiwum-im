@@ -1,6 +1,6 @@
 ---
 title: "Kadr z filmu Anatomia miłości"
-chapter: "inne"
+chapter: "zdjecia-inne"
 order: 9999
 image: "../../assets/photos/kadr.jpg"
 alt: ""
