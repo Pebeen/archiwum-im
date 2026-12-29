@@ -1,16 +1,14 @@
 ---
-title: "Fotografia Jubileusz — do opisania"
-chapter: "do-opisania"
+title: "Jubileusz Stanisława Hartmana"
+chapter: "1980-1989"
 order: 9999
 image: "../../assets/photos/Jubileusz.jpg"
-alt: "Opis alternatywny do uzupełnienia"
-date_text: "Data nieustalona"
-source: "Do uzupełnienia"
-rights: "Status praw do sprawdzenia przed publikacją"
+alt: ""
+date_text: "1985"
+source: ""
+rights: ""
 ---
 
-**Opis roboczy — wygenerowany automatycznie.** To nie jest zweryfikowany podpis archiwalny.
-
-Warto uzupełnić opis o kontekst historyczny i nazwiska występujących na fotografii osób. Datę i autorstwo należy wpisać dopiero po ich sprawdzeniu.
+Jubileusz Stanisława Hartmana. Na zdjęciu m.in. Kazimierz Musiał, Jarosław Bartoszewicz, Jean Francois Mela, Bogdan Węglorz.
 
 <!-- Plik zdjęcia: Jubileusz.jpg. Uzupełnij informacje powyżej i w razie potrzeby zmień chapter. -->
