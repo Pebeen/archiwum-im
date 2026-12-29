@@ -1,6 +1,6 @@
 ---
 title: "Tomasz Rolski"
-chapter: "1980-1986"
+chapter: "1980-1989"
 order: 9999
 image: "../../assets/photos/Rolski.jpg"
 alt: ""
