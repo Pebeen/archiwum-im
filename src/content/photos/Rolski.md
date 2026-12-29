@@ -1,16 +1,14 @@
 ---
-title: "Fotografia Rolski — do opisania"
-chapter: "do-opisania"
+title: "Tomasz Rolski"
+chapter: "1980-1986"
 order: 9999
 image: "../../assets/photos/Rolski.jpg"
-alt: "Opis alternatywny do uzupełnienia"
-date_text: "Data nieustalona"
-source: "Do uzupełnienia"
-rights: "Status praw do sprawdzenia przed publikacją"
+alt: ""
+date_text: "jesień 1986"
+source: "Tomasz Rolski"
+rights: ""
 ---
 
-**Opis roboczy — wygenerowany automatycznie.** To nie jest zweryfikowany podpis archiwalny.
-
-To miejsce na wspomnienia i informacje archiwalne. Można wymienić rozpoznane osoby, opisać miejsce oraz wskazać źródło fotografii.
+Tomasz Rolski odbiera dyplom habilitacyjny.
 
 <!-- Plik zdjęcia: Rolski.jpg. Uzupełnij informacje powyżej i w razie potrzeby zmień chapter. -->

@@ -1,16 +1,14 @@
 ---
-title: "Fotografia Rylli — do opisania"
-chapter: "do-opisania"
+title: "Czesław Ryll-Nardzewski i Jean Francois Mela"
+chapter: "1980-1989"
 order: 9999
 image: "../../assets/photos/Rylli.jpg"
-alt: "Opis alternatywny do uzupełnienia"
-date_text: "Data nieustalona"
-source: "Do uzupełnienia"
-rights: "Status praw do sprawdzenia przed publikacją"
+alt: ""
+date_text: "1985"
+source: ""
+rights: ""
 ---
 
-**Opis roboczy — wygenerowany automatycznie.** To nie jest zweryfikowany podpis archiwalny.
-
-Tutaj można zapisać historię zdjęcia: gdzie powstało, kto je wykonał i co wiadomo o sfotografowanym wydarzeniu. Brakujące informacje można uzupełnić później.
+Czesław Ryll-Nardzewski i Jean Francois Mela, ówczesny prezes Francuskiego Towarzystwa Matematycznego. 
 
 <!-- Plik zdjęcia: Rylli.jpg. Uzupełnij informacje powyżej i w razie potrzeby zmień chapter. -->

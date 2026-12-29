@@ -1,16 +1,14 @@
 ---
-title: "Fotografia Lukaszewicz1995-jubileuszUrbanika — do opisania"
-chapter: "do-opisania"
+title: "Jubileusz Kazimierza Urbanika"
+chapter: "1990-1999"
 order: 9999
 image: "../../assets/photos/Lukaszewicz1995-jubileuszUrbanika.jpg"
-alt: "Opis alternatywny do uzupełnienia"
-date_text: "Data nieustalona"
-source: "Do uzupełnienia"
-rights: "Status praw do sprawdzenia przed publikacją"
+alt: ""
+date_text: "1995"
+source: "Tomasz Rolski"
+rights: ""
 ---
 
-**Opis roboczy — wygenerowany automatycznie.** To nie jest zweryfikowany podpis archiwalny.
-
-To miejsce na wspomnienia i informacje archiwalne. Można wymienić rozpoznane osoby, opisać miejsce oraz wskazać źródło fotografii.
+Jubileusz Kazimierza Urbanika, biblioteka w Instytucie Matematycznym. Na pierwszym planie Józef Łukaszewicz, na drugim pierwszy z prawej Kazimierz Urbanik.
 
 <!-- Plik zdjęcia: Lukaszewicz1995-jubileuszUrbanika.jpg. Uzupełnij informacje powyżej i w razie potrzeby zmień chapter. -->

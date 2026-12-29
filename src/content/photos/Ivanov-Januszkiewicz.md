@@ -1,16 +1,14 @@
 ---
-title: "Fotografia Ivanov-Januszkiewicz — do opisania"
-chapter: "do-opisania"
+title: "Aleksander Ivanov i Tadeusz Januszkiewicz"
+chapter: "2000-2009"
 order: 9999
 image: "../../assets/photos/Ivanov-Januszkiewicz.jpg"
-alt: "Opis alternatywny do uzupełnienia"
+alt: ""
 date_text: "Data nieustalona"
-source: "Do uzupełnienia"
-rights: "Status praw do sprawdzenia przed publikacją"
+source: ""
+rights: ""
 ---
 
-**Opis roboczy — wygenerowany automatycznie.** To nie jest zweryfikowany podpis archiwalny.
-
-W tym miejscu można opisać osoby widoczne na fotografii, okoliczności spotkania oraz przybliżoną datę. Jeśli szczegóły nie są potwierdzone, warto zaznaczyć to wprost.
+Aleksander Ivanov i Lech Tadeusz Januszkiewicz w Gmachu Głównym Uniwersytetu Wrocławskiego.
 
 <!-- Plik zdjęcia: Ivanov-Januszkiewicz.jpg. Uzupełnij informacje powyżej i w razie potrzeby zmień chapter. -->
