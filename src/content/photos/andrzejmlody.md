@@ -1,16 +1,13 @@
 ---
-title: "Fotografia andrzejmlody — do opisania"
-chapter: "do-opisania"
+title: "Andrzej Hulanicki"
+chapter: "1960-1969"
 order: 9999
 image: "../../assets/photos/andrzejmlody.jpg"
-alt: "Opis alternatywny do uzupełnienia"
+alt: ""
 date_text: "Data nieustalona"
-source: "Do uzupełnienia"
-rights: "Status praw do sprawdzenia przed publikacją"
+source: ""
+rights: ""
 ---
 
-**Opis roboczy — wygenerowany automatycznie.** To nie jest zweryfikowany podpis archiwalny.
-
-Tutaj można zapisać historię zdjęcia: gdzie powstało, kto je wykonał i co wiadomo o sfotografowanym wydarzeniu. Brakujące informacje można uzupełnić później.
 
 <!-- Plik zdjęcia: andrzejmlody.jpg. Uzupełnij informacje powyżej i w razie potrzeby zmień chapter. -->

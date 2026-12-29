@@ -1,16 +1,14 @@
 ---
-title: "Fotografia CRN-SH — do opisania"
-chapter: "do-opisania"
+title: "Czesław Ryll-Nardzewski i Stanisław Hartman"
+chapter: "1970-1979"
 order: 9999
 image: "../../assets/photos/CRN-SH.jpg"
-alt: "Opis alternatywny do uzupełnienia"
+alt: ""
 date_text: "Data nieustalona"
-source: "Do uzupełnienia"
-rights: "Status praw do sprawdzenia przed publikacją"
+source: "PTM"
+rights: ""
 ---
 
-**Opis roboczy — wygenerowany automatycznie.** To nie jest zweryfikowany podpis archiwalny.
-
-Warto uzupełnić opis o kontekst historyczny i nazwiska występujących na fotografii osób. Datę i autorstwo należy wpisać dopiero po ich sprawdzeniu.
+Drugi z lewej Czesław Ryll-Nardzewski, trzeci z lewej Stanisław Hartman.
 
 <!-- Plik zdjęcia: CRN-SH.jpg. Uzupełnij informacje powyżej i w razie potrzeby zmień chapter. -->
