@@ -1,6 +1,6 @@
 ---
 title: "Konferencja jubileuszowa Rylla-Nardzewskiego w Sobótce"
-chapter: "1990-1996"
+chapter: "1990-1999"
 order: 9999
 image: "../../assets/photos/Ryll-Halabardy.jpg"
 alt: ""
