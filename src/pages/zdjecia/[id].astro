@@ -55,7 +55,7 @@ const nextUrl = next && photoHref(next.id);
     </nav>
     <div class="detail-content">
       <div class="description-column">
-        <span class="eyebrow muted">Opis fotografii</span>
+        <span class="eyebrow muted"></span>
         <h1>{photo.data.title}</h1>
         <div class="prose detail-prose"><Content /></div>
         <a href={chapterHref(chapter.id)} class="back-link"><span aria-hidden="true">←</span> Wróć do miniatur rozdziału</a>
@@ -63,7 +63,7 @@ const nextUrl = next && photoHref(next.id);
       <aside class="metadata" aria-label="Informacje archiwalne">
         <h2>Informacje o fotografii</h2>
         <dl>
-          <div><dt>Sygnatura</dt><dd>{photo.id.toUpperCase()}</dd></div>
+			<!-- <div><dt>Sygnatura</dt><dd>{photo.id.toUpperCase()}</dd></div>-->
           {photo.data.date_text && <div><dt>Data</dt><dd>{photo.data.date_text}</dd></div>}
           {photo.data.place && <div><dt>Miejsce</dt><dd>{photo.data.place}</dd></div>}
           {photo.data.people?.length && <div><dt>Osoby</dt><dd>{photo.data.people.join(', ')}</dd></div>}

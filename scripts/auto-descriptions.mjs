@@ -52,10 +52,10 @@ title: ${JSON.stringify(title)}
 chapter: "do-opisania"
 order: 9999
 image: ${JSON.stringify(imagePath)}
-alt: "Opis alternatywny do uzupełnienia"
+alt: ""
 date_text: "Data nieustalona"
-source: "Do uzupełnienia"
-rights: "Status praw do sprawdzenia przed publikacją"
+source: ""
+rights: ""
 ---
 
 **Opis roboczy — wygenerowany automatycznie.** To nie jest zweryfikowany podpis archiwalny.

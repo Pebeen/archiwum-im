@@ -191,8 +191,8 @@ h1,h2,h3 { color: var(--ink); letter-spacing: -.035em; line-height: 1.17; }
 .navigation-hint { color: var(--muted); font-size: 11px; text-align: center; }
 kbd { font-family: inherit; background: var(--surface); border: 1px solid var(--line); padding: 1px 6px; border-radius: 5px; }
 .detail-content { display: grid; grid-template-columns: minmax(0,1.55fr) minmax(260px,.7fr); gap: 9%; padding-top: 63px; }
-.description-column h1 { font-size: clamp(30px, 4vw, 48px); font-weight: 800; margin: 10px 0 26px; }
-.detail-prose { max-width: 720px; min-height: 100px; }
+.description-column h1 { font-size: clamp(24px, 2.8vw, 34px); font-weight: 800; margin: 0 0 24px; }
+.detail-prose { max-width: 720px; min-height: 100px; font-size: clamp(18px, 1.65vw, 20px); line-height: 1.85; }
 .description-column .back-link { margin-top: 27px; }
 .metadata { align-self: start; background: var(--surface); padding: 25px 25px 15px; border-radius: 16px; border: 1px solid var(--line); border-top: 4px solid var(--accent); }
 .metadata h2 { font-size: 18px; font-weight: 800; margin: 0 0 15px; }
