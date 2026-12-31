@@ -1,16 +1,14 @@
 ---
-title: "Fotografia gleich — do opisania"
-chapter: "do-opisania"
+title: "W bibliotece wydziałowej"
+chapter: "1990-1999"
 order: 9999
 image: "../../assets/photos/gleich.jpg"
 alt: ""
 date_text: "Data nieustalona"
-source: ""
+source: "Pbn"
 rights: ""
 ---
 
-**Opis roboczy — wygenerowany automatycznie.** To nie jest zweryfikowany podpis archiwalny.
-
-Warto uzupełnić opis o kontekst historyczny i nazwiska występujących na fotografii osób. Datę i autorstwo należy wpisać dopiero po ich sprawdzeniu.
+Spotkanie w bibliotece wydziałowej. Od lewej: Piotr Biler, Aleksandra Gałeczka (kierowniczka biblioteki), Marek Bożejko, Bolesław Gleichgewicht, Tadeusz Nadzieja.
 
 <!-- Plik zdjęcia: gleich.jpg. Uzupełnij informacje powyżej i w razie potrzeby zmień chapter. -->

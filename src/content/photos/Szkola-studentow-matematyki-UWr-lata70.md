@@ -1,6 +1,6 @@
 ---
-title: "Fotografia Szkola-studentow-matematyki-UWr-lata70 — do opisania"
-chapter: "do-opisania"
+title: "Letnia szkoła studentów matematyki"
+chapter: "1970-1979"
 order: 9999
 image: "../../assets/photos/Szkola-studentow-matematyki-UWr-lata70.jpg"
 alt: ""
@@ -9,8 +9,6 @@ source: ""
 rights: ""
 ---
 
-**Opis roboczy — wygenerowany automatycznie.** To nie jest zweryfikowany podpis archiwalny.
-
-To miejsce na wspomnienia i informacje archiwalne. Można wymienić rozpoznane osoby, opisać miejsce oraz wskazać źródło fotografii.
+Letnia szkoła studentów matematyki teoretycznej Instytutu. Na tablicy twierdzenie Lowenheima-Skolema. Osoby widoczne na zdjęciu nieustalone.
 
 <!-- Plik zdjęcia: Szkola-studentow-matematyki-UWr-lata70.jpg. Uzupełnij informacje powyżej i w razie potrzeby zmień chapter. -->
