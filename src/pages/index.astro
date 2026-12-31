@@ -47,7 +47,7 @@ const heroPhoto = chapters.length ? chapterCovers.get(chapters[0].id) : photos[0
         <a class="chapter-card" href={chapterHref(chapter.id)}>
           <div class="chapter-image">
             <Image src={chapterCovers.get(chapter.id)!.data.image} width={Math.min(840, chapterCovers.get(chapter.id)!.data.image.width)} format="webp" quality={78} alt={`Okładka rozdziału: ${chapter.data.title}`} loading="lazy" decoding="async" />
-            <span class="chapter-count">{String(photos.filter(p => p.data.chapter === chapter.id).length).padStart(2, '0')} fotografie</span>
+            <span class="chapter-count">{String(photos.filter(p => p.data.chapter === chapter.id).length).padStart(2, '0')} </span>
           </div>
           <div class="chapter-info">
             <div class="chapter-index">ROZDZIAŁ {String(index + 1).padStart(2, '0')} {chapter.data.period && <span>· {chapter.data.period}</span>}</div>
