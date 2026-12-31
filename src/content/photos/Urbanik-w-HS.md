@@ -1,16 +1,13 @@
 ---
-title: "Fotografia Urbanik-w-HS — do opisania"
-chapter: "do-opisania"
+title: "Wykład Kazimierza Urbanika w sali HS"
+chapter: "2000-2009"
 order: 9999
 image: "../../assets/photos/Urbanik-w-HS.jpg"
-alt: "Opis alternatywny do uzupełnienia"
+alt: ""
 date_text: "Data nieustalona"
-source: "Do uzupełnienia"
-rights: "Status praw do sprawdzenia przed publikacją"
+source: ""
+rights: ""
 ---
 
-**Opis roboczy — wygenerowany automatycznie.** To nie jest zweryfikowany podpis archiwalny.
-
-W tym miejscu można opisać osoby widoczne na fotografii, okoliczności spotkania oraz przybliżoną datę. Jeśli szczegóły nie są potwierdzone, warto zaznaczyć to wprost.
 
 <!-- Plik zdjęcia: Urbanik-w-HS.jpg. Uzupełnij informacje powyżej i w razie potrzeby zmień chapter. -->
